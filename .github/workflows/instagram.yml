@@ -1,0 +1,84 @@
+name: Copiar fotos para Instagram
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 6'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/instagram.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer la web
+        run: |
+          cat > "$RUNNER_TEMP/copiar.py" <<'PY'
+          import base64, json, os, urllib.parse, urllib.request
+
+          BASE = os.environ.get('BASE', 'https://firestore.googleapis.com/v1/projects/telefinder-ea033/databases/(default)/documents/')
+          CAMPOS = ['nombre', 'anio', 'datacion', 'marca', 'pais', 'tipo', 'materiales', 'resumen', 'creado']
+
+          def leer(ruta):
+              with urllib.request.urlopen(BASE + ruta, timeout=60) as r:
+                  return json.load(r)
+
+          def valor(v):
+              v = v or {}
+              return str(v.get('stringValue', v.get('integerValue', v.get('doubleValue', ''))))
+
+          docs, token = [], ''
+          while True:
+              pagina = leer('museo_telefonos?pageSize=100' + ('&pageToken=' + urllib.parse.quote(token) if token else ''))
+              docs += pagina.get('documents', [])
+              token = pagina.get('nextPageToken', '')
+              if not token:
+                  break
+
+          fichas, total, fallos = [], 0, 0
+          for doc in docs:
+              ident = doc['name'].split('/')[-1]
+              campos = doc.get('fields', {})
+              ficha = {c: valor(campos.get(c)) for c in CAMPOS}
+              ficha['id'] = ident
+              ficha['fotos'] = []
+              lista = campos.get('fotos', {}).get('arrayValue', {}).get('values', [])
+              for n, foto in enumerate(lista[:6], 1):
+                  try:
+                      fid = valor(foto['mapValue']['fields']['id'])
+                      datos = valor(leer('museo_fotos/' + urllib.parse.quote(fid))['fields']['full'])
+                      ruta = 'fotos/%s/%d.jpg' % (ident, n)
+                      os.makedirs(os.path.dirname('salida/' + ruta), exist_ok=True)
+                      with open('salida/' + ruta, 'wb') as f:
+                          f.write(base64.b64decode(datos.split(',', 1)[1]))
+                      ficha['fotos'].append(ruta)
+                      total += 1
+                  except Exception as e:
+                      fallos += 1
+                      print('Foto no leida en', ident, e)
+              fichas.append(ficha)
+
+          if not fichas or not total:
+              raise SystemExit('No se ha leido nada: no se guarda')
+
+          with open('salida/fichas.json', 'w', encoding='utf-8') as f:
+              json.dump(fichas, f, ensure_ascii=False, indent=1)
+          with open('salida/vercel.json', 'w') as f:
+              json.dump({'git': {'deploymentEnabled': {'instagram': False}}}, f)
+          print(len(fichas), 'fichas,', total, 'fotos,', fallos, 'fallos')
+          PY
+          cd "$RUNNER_TEMP" && python3 copiar.py
+
+      - name: Guardar en la rama instagram
+        run: |
+          cd "$RUNNER_TEMP/salida"
+          git init -q -b instagram
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git add -A
+          git commit -qm 'Copia de la coleccion'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" instagram
