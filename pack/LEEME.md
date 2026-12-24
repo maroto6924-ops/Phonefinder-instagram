@@ -15,7 +15,7 @@ Trabaja fuera del repositorio (`T` = una carpeta temporal) y con `PY=$T/venv/bin
 6. Escribe `pack/semanas/<lunes>.mjs` a partir de la última semana: es el guion con los textos incluidos.
 7. `PY=$PY node pack/montar.mjs pack/semanas/<lunes>.mjs $T/cat $T/sal --muestra` y **mira todas las imágenes**. Ningún teléfono puede tapar una palabra, ningún texto salirse. El montador avisa con «TEXTO FUERA».
 8. Sin `--muestra`, monta los vídeos (usa `--solo 1-lunes`, etc., para ir por partes). Comprueba con `ffprobe` que son 1080×1920, h264 y con sonido.
-9. ZIP `phonefinder-semana-<lunes>.zip` con las carpetas de los días. Envíalo con un resumen corto.
+9. `python3 pack/empaquetar.py $T/sal phonefinder-semana-<lunes>.zip`. **El ZIP pesa siempre menos de 25 MB** (lo pidió el dueño); si no cupiera, se envían dos ZIP, cada uno por debajo de 25 MB. Envíalo con un resumen corto.
 10. Guarda `semanas/<lunes>.mjs` en la rama `claude/pack-semanal`. Los vídeos y las fotos no se suben.
 
 ## Ritmo
