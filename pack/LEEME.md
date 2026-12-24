@@ -21,7 +21,7 @@ Trabaja fuera del repositorio (`T` = una carpeta temporal) y con `PY=$T/venv/bin
 ## Ritmo
 
 - Lunes, miércoles y jueves o viernes: reel. Martes y sábado: carrusel. Una foto suelta si hay una fecha señalada.
-- Dos historias al día. La de la mañana pregunta (encuesta o test) y la de la tarde responde o enseña.
+- Dos historias al día, **normales: sin stickers, encuestas, tests, deslizadores ni cuentas atrás** (lo pidió el usuario el 24-12-2026). Cada una se publica tal cual y se entiende sola: una pieza con su dato, un detalle de cerca o el anuncio de lo que sale ese día. No plantean preguntas para votar ni dependen de la respuesta de otra historia, y el calendario no pide añadir nada. Las semanas anteriores al 18-01-2027 llevan stickers porque se entregaron antes: no las copies en esto.
 
 ## Series (alternarlas; no repetir la misma dos semanas seguidas salvo la primera)
 
@@ -40,7 +40,7 @@ Ninguna pieza protagoniza dos publicaciones en tres semanas si quedan otras sin 
 - El teléfono recortado, grande, sobre fondo de estudio. Colores de la web: crema, topo, vino, café. Se alternan de un plano a otro.
 - Títulos en Bodoni Moda, de 2 a 6 palabras: una pregunta, una afirmación que sorprenda o un dato. Texto pequeño en Instrument Sans, de 42 px o más.
 - Reels de 10 a 17 s. En el primer fotograma ya se ven la pieza y el gancho. Corte cada 1 a 3 s, cada uno con su sonido.
-- Lo importante entre los píxeles 250 y 1600 de alto: arriba y abajo tapa Instagram. En las historias, hueco para el sticker.
+- Lo importante entre los píxeles 250 y 1600 de alto: arriba y abajo tapa Instagram. En las historias no se deja hueco para stickers: la pieza y el texto llenan el encuadre.
 - Portada del reel: lo importante dentro del recorte 3:4 central (240 a 1680).
 
 ## Reglas de los datos
