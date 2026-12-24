@@ -1,6 +1,6 @@
 """Sonido propio, sin derechos de nadie. Entrada: JSON [{s,t,d?,g?}], duracion y salida wav.
  clic: tope del disco · rueda: el disco volviendo (d segundos) · timbre: timbre de dos campanas (d segundos)
- campana: campanada · golpe: golpe grave de corte · sube: susurro que crece (d segundos)"""
+ campana: campanada · golpe: golpe grave de corte · sube: susurro que crece (d segundos) · tono: tono de linea (d segundos)"""
 import sys, json, numpy as np, wave
 R = 48000; ev, dur, sal = json.loads(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
 rng = np.random.default_rng(3); n = int(dur * R); m = np.zeros(n + R * 4)
@@ -29,6 +29,8 @@ for e in ev:
         pon(clic(.5), t, .25*g)
     elif s == 'golpe':
         u = t_(.35); pon(np.sin(2*np.pi*(52*u + 9*(1-np.exp(-u*30))))*np.exp(-u*13), t, .75*g); pon(clic(.6), t, .18*g)
+    elif s == 'tono':                       # tono de linea, 425 Hz
+        u = t_(d); x = np.sin(2*np.pi*425*u) + .25*np.sin(2*np.pi*850*u); pon(bp(x, 300, 1400)*np.minimum(1, np.minimum(u, d-u)*60), t, .16*g)
     elif s == 'sube':
         x = bp(rng.normal(size=int(d*R)), 400, 5000); x /= np.abs(x).max(); pon(x*np.linspace(0,1,len(x))**3, t, .35*g)
     else: sys.exit('sonido desconocido ' + s)

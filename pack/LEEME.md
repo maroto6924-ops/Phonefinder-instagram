@@ -6,7 +6,7 @@ Cada domingo se entrega un ZIP con la semana siguiente entera: reels, carruseles
 
 Trabaja fuera del repositorio (`T` = una carpeta temporal) y con `PY=$T/venv/bin/python`.
 
-1. `git pull` en la rama `claude/pack-semanal`. Mira qué semana es la última de `semanas/`.
+1. `git pull` en la rama `claude/pack-semanal`. Mira qué semana es la última de `semanas/`. Puede haber semanas ya entregadas por adelantado: esas no se rehacen.
 2. `bash pack/instalar.sh $T`
 3. `$PY -I pack/datos.py --desde <lunes de la semana en curso> --bajar $T/cat`. **Los teléfonos nuevos tienen prioridad:** al menos un reel, y otro contenido si hay más de uno.
 4. Elige los temas y las fotos (reglas abajo) y recórtalas, unos 11 s por foto, en segundo plano y **un solo proceso** (usa unos 12 GB):
@@ -47,12 +47,13 @@ Ninguna pieza protagoniza dos publicaciones en tres semanas si quedan otras sin 
 
 - Solo se afirma lo que dice la ficha. Si la fecha es estimada, «hacia» o «entre… y…». Las atribuciones dudosas no se publican.
 - No se inventan precios, rarezas ni anécdotas. No se publican precios salvo que el dueño lo pida.
+- **Mira la foto antes que la ficha:** tarjetas del disco, chapas y etiquetas mandan. Si contradicen la ficha (por ejemplo, una tarjeta que dice «discar» es argentina, no española), no publiques el dato y avisa al dueño.
 - La pieza no se retoca: solo cambian el fondo, la luz y el tamaño. En fotos ampliadas (menos de 1300 px) no se hacen primeros planos de logotipos ni letras pequeñas: el ampliador las deforma.
 - Máximo 5 hashtags. Las palabras de búsqueda («teléfonos antiguos») van en la primera frase del texto.
 - Textos en español de España, naturales y sin rayas largas.
 
 ## Archivos
 
-`datos.py` lee la web · `recorte.py` quita el fondo y amplía · `lienzo.html` dibuja (capas explicadas dentro) · `sonido.py` sonidos propios, sin derechos de terceros · `montar.mjs` saca fotos y vídeos.
+`ayudas.mjs` atajos para los guiones (copia el estilo de la última semana) · `datos.py` lee la web · `recorte.py` quita el fondo y amplía · `lienzo.html` dibuja (capas explicadas dentro) · `sonido.py` sonidos propios, sin derechos de terceros · `montar.mjs` saca fotos y vídeos.
 
 Modelos: BiRefNet (MIT) y Real-ESRGAN general x4v3 (BSD-3). Letras: Bodoni Moda e Instrument Sans (OFL).
