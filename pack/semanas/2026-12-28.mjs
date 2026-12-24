@@ -42,7 +42,7 @@ const nuevo={archivo:'3-miercoles-30-dic/reel',tipo:'reel',portada:4,escenas:[
 
 /* ---------- JUEVES 31: reel «12 teléfonos, 12 campanadas» ---------- */
 const LISTA=[['cPLg/1',1892,'crema',970],['nxxI/1',1910,'vino',960],['aBiA/1',1915,'cafe',940],['xpjh/1',1919,'topo',930],['7kKU/3',1920,'vino',900],['C5cc/1',1930,'cafe',800],['DmMo/1',1934,'crema',820],['l5YH/1',1940,'topo',820],['wFRD/1',1947,'crema',760],['huEk/1',1951,'vino',800],['EL2O/3',1954,'cafe',940],['unqO/2',1965,'crema',800]];
-const campanadas={archivo:'4-jueves-31-dic/reel',tipo:'reel',portada:12.4,escenas:[
+const campanadas={archivo:'4-jueves-31-dic/reel',tipo:'reel',portada:1.9,escenas:[
  {dur:2.0,fondo:'negro',oscuro:true,suelo:1500,son:[{s:'golpe',t:0},{s:'golpe',t:.75}],capas:[T('12 teléfonos.',72,290,158),T('12 campanadas.',72,470,136,{en:.75,color:'topo'}),A('cPLg/3',540,1560,860,{ent:'sube',deriva:.03})]},
  ...LISTA.map(([f,a,b,alto],i)=>({dur:1,fondo:b,suelo:1400,son:[{s:'campana',t:0}],capas:[
    {t:'num',txt:String(a),x:540,y:300,tam:430,ent:'zoom',color:({vino:'crema',cafe:'topo',crema:'vino',topo:'vino'})[b]},
