@@ -54,6 +54,6 @@ Ninguna pieza protagoniza dos publicaciones en tres semanas si quedan otras sin 
 
 ## Archivos
 
-`ayudas.mjs` atajos para los guiones (copia el estilo de la última semana) · `datos.py` lee la web · `recorte.py` quita el fondo y amplía · `lienzo.html` dibuja (capas explicadas dentro) · `sonido.py` sonidos propios, sin derechos de terceros · `montar.mjs` saca fotos y vídeos.
+`semanas/*-ideas.mjs` piezas sueltas fuera del pack semanal (guirnalda, nieve, cable, teléfonos que tocan una melodía) · `ayudas.mjs` atajos para los guiones (copia el estilo de la última semana) · `datos.py` lee la web · `recorte.py` quita el fondo y amplía · `lienzo.html` dibuja (capas explicadas dentro) · `sonido.py` sonidos propios, sin derechos de terceros · `montar.mjs` saca fotos y vídeos.
 
 Modelos: BiRefNet (MIT) y Real-ESRGAN general x4v3 (BSD-3). Letras: Bodoni Moda e Instrument Sans (OFL).

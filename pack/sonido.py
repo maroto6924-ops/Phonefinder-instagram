@@ -1,6 +1,7 @@
 """Sonido propio, sin derechos de nadie. Entrada: JSON [{s,t,d?,g?}], duracion y salida wav.
  clic: tope del disco · rueda: el disco volviendo (d segundos) · timbre: timbre de dos campanas (d segundos)
- campana: campanada · golpe: golpe grave de corte · sube: susurro que crece (d segundos) · tono: tono de linea (d segundos)"""
+ campana: campanada · golpe: golpe grave de corte · sube: susurro que crece (d segundos) · tono: tono de linea (d segundos)
+ nota: timbre afinado en f Hz (d segundos) · cascabel · bajo: nota grave en f Hz"""
 import sys, json, numpy as np, wave
 R = 48000; ev, dur, sal = json.loads(sys.argv[1]), float(sys.argv[2]), sys.argv[3]
 rng = np.random.default_rng(3); n = int(dur * R); m = np.zeros(n + R * 4)
@@ -33,6 +34,13 @@ for e in ev:
         u = t_(d); x = np.sin(2*np.pi*425*u) + .25*np.sin(2*np.pi*850*u); pon(bp(x, 300, 1400)*np.minimum(1, np.minimum(u, d-u)*60), t, .16*g)
     elif s == 'sube':
         x = bp(rng.normal(size=int(d*R)), 400, 5000); x /= np.abs(x).max(); pon(x*np.linspace(0,1,len(x))**3, t, .35*g)
+    elif s == 'nota':                       # timbre afinado en f (Hz): tres golpes rapidos, como un telefono, y la cola
+        x = gong(e['f'], 1.0) * np.exp(-t_(1.0) * 3.5)   # cola corta: que no tape la nota siguiente
+        for i, k in enumerate(np.arange(0, d, .046)): pon(x, t+k, (.34 if i == 0 else .15)*g)
+    elif s == 'cascabel':
+        u = t_(.16); x = bp(rng.normal(size=len(u)), 6000, 12000); x /= np.abs(x).max(); pon(x*np.exp(-u*26), t, .16*g)
+    elif s == 'bajo':
+        u = t_(.5); f = e['f']; pon((np.sin(2*np.pi*f*u) + .35*np.sin(4*np.pi*f*u) + .12*np.sin(6*np.pi*f*u))*np.exp(-u*7)*np.minimum(u*400, 1), t, .3*g)
     else: sys.exit('sonido desconocido ' + s)
 def rev(k):
     r = np.random.default_rng(k); u = t_(1.1); h = r.normal(size=len(u))*np.exp(-u*5.5); h /= np.sqrt((h**2).sum()); L = len(m)+len(h)
