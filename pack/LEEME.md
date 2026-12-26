@@ -22,6 +22,7 @@ Trabaja fuera del repositorio (`T` = una carpeta temporal) y con `PY=$T/venv/bin
 
 - Lunes, miércoles y jueves o viernes: reel. Martes y sábado: carrusel. Una foto suelta si hay una fecha señalada.
 - Dos historias al día, **normales: sin stickers, encuestas, tests, deslizadores ni cuentas atrás** (lo pidió el usuario el 24-12-2026). Cada una se publica tal cual y se entiende sola: una pieza con su dato, un detalle de cerca o el anuncio de lo que sale ese día. No plantean preguntas para votar ni dependen de la respuesta de otra historia, y el calendario no pide añadir nada. Las semanas anteriores al 18-01-2027 llevan stickers porque se entregaron antes: no las copies en esto.
+- **Variar los teléfonos (lo ha pedido el usuario).** Antes de elegir, cuenta cuántas veces ha salido cada uno en `semanas/*.mjs` y en los reels sueltos (`marcar/`, `noche/`) y da prioridad a los que menos han salido. No repitas protagonista de las dos semanas anteriores.
 
 ## Series (alternarlas; no repetir la misma dos semanas seguidas salvo la primera)
 
