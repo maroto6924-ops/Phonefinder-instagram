@@ -1,11 +1,13 @@
-# «3:07»
+# «3:07» (segunda versión)
 
-Reel de 14 segundos con una historia: de noche suena un teléfono, no está enchufado, alguien descuelga y la caja del principio aparece abierta.
+Reel de 30 segundos: de noche suena un teléfono que no está enchufado, un disco marca solo 3-0-7, la caja cerrada se abre… y es una llamada comercial. «Ni desenchufado te libras.»
 
-Todo sale de fotos reales de la colección. De cada foto se calcula la profundidad y con ella se ilumina la pieza con una linterna, con sombras de verdad y un poco de movimiento de cámara. El sonido también se fabrica aquí.
+Todo sale de fotos reales de la colección, iluminadas con una linterna a partir de la profundidad de cada foto. El sonido se fabrica aquí y la voz es sintética (Piper, `es_ES-davefx`, datos CC0).
 
 1. `prof.py`: prepara fotos, profundidad y recorte. Necesita `DATOS`, `ORIGINALES` y `MODELOS`, y `da.onnx` (Depth Anything V2) en `DATOS`.
-2. `guion.py`: planos, linterna, cámara y textos.
-3. `montar.sh`: sonido, vídeo y mezcla. `portada.py`: portada.
+2. `voz.py`: las dos frases del teléfono.
+3. `mesa.py`: une cinco fotos hechas en la misma mesa en una sola mesa larga y coloca la caja abierta en el sitio de la cerrada.
+4. `disco.py`: hace girar el disco transparente con los números quietos debajo.
+5. `guion.py`: planos, linterna, cámara y textos. `montar.sh`: todo seguido. `portada.py`: portada.
 
-Reparto: teléfono de campaña F-1603, Thomson-Houston, Standard Eléctrica de pared y candelero británico Nº 1. Se eligieron por haber salido poco: hay que ir variando los teléfonos en cada pieza.
+Reparto: candelero con auricular de madera, Telcer Belle Époque, candelero de Coventry, Thomson-Houston, 20AL de latón, Standard Eléctrica de pared, candelero británico Nº 1 y teléfono de campaña F-1603.
