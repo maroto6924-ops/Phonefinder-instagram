@@ -1,7 +1,7 @@
 import sys,glob,os,cv2,numpy as np,onnxruntime as ort
 S=os.environ['DATOS']+'/'; O=os.environ['ORIGINALES']+'/'; sys.argv=['r','x',os.environ['MODELOS']]; sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image; import recorte
-L=['2lAl/3','nxxI/1','mJWS/1','lm6a/4','2lAl/4','2lAl/1','S868/1','R5Ru/1','Mn47/1','aBiA/1']; o=ort.SessionOptions(); o.intra_op_num_threads=4
+L=os.environ['FOTOS'].split() if 'FOTOS' in os.environ else ['2lAl/3','nxxI/1','mJWS/1','lm6a/4','2lAl/4','2lAl/1','S868/1','R5Ru/1','Mn47/1','aBiA/1']; o=ort.SessionOptions(); o.intra_op_num_threads=4
 s=ort.InferenceSession(S+'da.onnx',o); i=s.get_inputs()[0]; print(i.name,i.shape,[x.name for x in s.get_outputs()]); T=[]
 for f in L:
     k,n=f.split('/'); im=Image.open(glob.glob(O+f'pf-{k}*/{n}.jpg')[0]).convert('RGB'); im=recorte.ampliar(im) if im.width<900 else im; a=np.asarray(im); h,w=a.shape[:2]
