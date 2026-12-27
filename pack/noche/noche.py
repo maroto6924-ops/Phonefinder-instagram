@@ -71,6 +71,7 @@ class Foto:
         return s_cF*(ef[...,None]*T+A)+sf[...,None]*T, s.cB*(eb[...,None]*T+A)
     def vista(s,cF,cB,zoom,cx,cy,T,rol,vb=0,bo=(0,0)):
         a=np.radians(rol); X=(XX-W/2)/zoom; Y=(YY-H/2)/zoom; x0=X*np.cos(a)+Y*np.sin(a)+cx; y0=-X*np.sin(a)+Y*np.cos(a)+cy; ref=iz(.55); o=[]
+        if s.anch!=1500: q=60.; x0=q+np.abs(x0-q); x0=(s.w-q)-np.abs((s.w-q)-x0)      # en los barridos no se ve el final de la mesa
         for d in (s.dB,s.dF):
             x,y=x0.astype('f4'),y0.astype('f4')
             for _ in range(3):

@@ -43,7 +43,7 @@ if G=='A':
     voz('s1b',3.1,.95); voz('s2',6.05,1.); voz('s3',8.65,.95)
 if G=='B':
     m+=am*.012*curva([(0,1),(2,1),(2.1,.5),(18.4,.5),(18.8,1),(22,1)])
-    gr=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*31*t)>.2)*(np.sin(2*np.pi*.85*t+.6)>.35); m+=bp(gr,3500,5200)*.013*((t>2.1)&(t<18.4))      # grillo
+    gr=np.sin(2*np.pi*4300*t)*(np.sin(2*np.pi*31*t)>.2)*(np.sin(2*np.pi*.85*t+.6)>.35); m+=bp(gr,3500,5200)*.004*((t>2.1)&(t<18.4))      # grillo
     clic(2.03,.9); clic(18.45,.9); zap(18.72,18.77,.6); bum(18.83,.25)
     for s_ in (4.88,7.38,8.88,9.85,11.18,13.9,16.4): aire(s_,.3,.17)
     for s_ in (17.1,17.55,18.0,18.35): paso(s_,.38+.12*(s_-17.1))
@@ -64,7 +64,7 @@ if G=='C':
     A,B=camp(890),camp(1080); an+=suena([(7.0,7.95),(8.45,9.24)],A,B)*np.where(t>9.25,np.exp(-(t-9.25)*18),1)
     clic(9.24,.9); clic(9.33,.45); aire(9.3,.6,.13); aire(10.35,.35,.15)
     li=bp(r.normal(size=N),400,3200); m+=li/li.std()*.007*((t>10.5)&(t<12.2)); voz('p1',10.8,1.1,300,3400,2.2)
-e=np.minimum(1,(D-t)*60); du=1-.62*np.clip(bp(np.abs(vz),0.1,6)*6,0,1)
+e=np.minimum(1,(D-t)*60); du=1-.80*np.clip(bp(np.abs(vz),0.1,6)*6,0,1)
 st=np.stack([(sala(m,.7,.22,20+k)+sala(mu,1.2,.35,40+k)+sala(an*.85,1.1,.4,50+k))*du+sala(vz*.95,.30,.08,30+k) for k in (0,1)],1)*e[:,None]; st=np.nan_to_num(st)
 q=np.sqrt((vz**2)[np.abs(vz)>.03].mean()); st=np.tanh(st*(.30/q)*1.15)*.85
 with wave.open(VOZ+f's{G}.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((st*32767).astype('<i2').tobytes())
